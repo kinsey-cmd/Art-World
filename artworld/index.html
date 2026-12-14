@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art World – Resin Art, Bouquets & Personalized Gifts</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ========== MENU BAR AT THE TOP ========== -->
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">Art World</a>
+
+      <div class="links">
+        <a href="#products">Products</a>
+        <a href="#preserve">Preservation</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#order">Order</a>
+        <a href="#account">Account</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ========== HERO (FIRST SCREEN) ========== -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Gifts made by hand, made to keep</h1>
+        <p>Resin art, bouquets and personalized gifts, made to order. Preserve a flower, a photo or a memory, or create something completely your own.</p>
+        <p>No two pieces look alike.</p>
+        <div class="cta">
+          <a class="btn" href="#products">Browse products</a>
+          <a class="btn o" href="#account">Sign up / Log in</a>
+        </div>
+      </div>
+
+      <!-- Hero photo: replaced automatically by images/hero.jpg -->
+      <div class="ph arch">Hero photo placeholder</div>
+
+    </div>
+  </header>
+
+
+  <!-- ========== PRODUCTS (cards are created by app.js) ========== -->
+  <section id="products">
+    <div class="wrap">
+      <h2>Products &amp; customization</h2>
+      <p class="sub">Everything is made to order. Tap “Enquire” on any product to tell us what you want. Contact us for prices.</p>
+
+      <div id="prod"></div>
+    </div>
+  </section>
+
+
+  <!-- ========== PRESERVATION ========== -->
+  <section class="alt" id="preserve">
+    <div class="wrap">
+      <h2>Preserve a memory in resin</h2>
+      <p class="sub oneline">Send us a keepsake such as flowers, a blood sample or a chocolate wrapper, and we can set it in a resin product. Options depend on the product and its size.</p>
+
+      <div class="note"><b>Please note:</b> for preservation orders, the production timeline begins once Art World has received the item to be preserved.</div>
+    </div>
+  </section>
+
+
+  <!-- ========== QUALITY LINE ========== -->
+  <section>
+    <div class="wrap">
+      <p class="quote">We never compromise on the quality of our products.</p>
+    </div>
+  </section>
+
+
+  <!-- ========== GALLERY (photos are added by app.js) ========== -->
+  <section class="alt" id="gallery">
+    <div class="wrap">
+      <h2>Art Gallery</h2>
+      <p class="sub">Tap the book to open it, then turn the pages.</p>
+
+      <!-- The book is built by app.js -->
+      <div id="gal"></div>
+    </div>
+  </section>
+
+
+  <!-- ========== HOW TO ORDER ========== -->
+  <section id="order">
+    <div class="wrap">
+      <h2>How to order</h2>
+
+      <ol>
+        <li>Sign up or log in, then send us your enquiry (or message us on WhatsApp).</li>
+        <li>We reply with details and the price.</li>
+        <li>We make your order with care.</li>
+      </ol>
+
+      <div class="note"><b>Please order at least 20 days in advance.</b></div>
+
+      <p class="sub">There is no online checkout or payment on this site.</p>
+    </div>
+  </section>
+
+
+  <!-- ========== CUSTOMER ACCOUNT ========== -->
+  <section class="alt" id="account">
+    <div class="wrap">
+      <h2>Your account</h2>
+
+      <!-- The explanation sits beside the forms, not above them -->
+      <div class="acct">
+
+      <div class="acct-left">
+
+      <p class="sub"><b>What we collect and why:</b> your name, your phone number (used for your enquiries) and optionally your email, so we can contact you about your enquiries. We also save the enquiries and customization requests you send. Only you and Art World can see them. We don’t sell or share your details.</p>
+
+      <!-- Resin photo that fills the space under the explanation -->
+      <img class="acct-img" src="images/account-resin.jpg" alt="Handmade resin lotus tealight holder and a pressed-flower pendant" loading="lazy">
+
+      </div>
+
+      <div>
+
+      <!-- ----- Shown when the customer is LOGGED OUT ----- -->
+      <div id="out">
+
+        <div class="tabs">
+          <button class="btn" id="tSign">Sign up</button>
+          <button class="btn o" id="tLog">Log in</button>
+        </div>
+
+        <!-- Sign-up form -->
+        <form id="fSign">
+          <label>Name
+            <input name="name" required>
+          </label>
+
+          <label>Phone
+            <input name="phone" type="tel" required>
+          </label>
+
+          <label>Email (optional)
+            <input name="email" type="email">
+          </label>
+
+          <label>Password (min 8 characters)
+            <input name="password" type="password" minlength="8" required>
+          </label>
+
+          <label style="display:flex;gap:8px;color:var(--ink)">
+            <input type="checkbox" required style="width:auto"> I agree to Art World storing these details as described above.
+          </label>
+
+          <button class="btn">Create account</button>
+        </form>
+
+        <!-- Log-in form -->
+        <form id="fLog" class="hide">
+          <label>Email or phone
+            <input name="email" required>
+          </label>
+
+          <label>Password
+            <input name="password" type="password" required>
+          </label>
+
+          <button class="btn">Log in</button>
+        </form>
+
+      </div>
+
+
+      <!-- ----- Shown when the customer is LOGGED IN ----- -->
+      <div id="inn" class="hide">
+
+        <p>Hello, <b id="who"></b>! <button class="btn o" id="logout" style="padding:6px 12px">Log out</button></p>
+
+        <h3 style="margin:18px 0 10px">Send an enquiry</h3>
+
+        <form id="fEnq">
+          <label>Product
+            <select name="product" id="psel"></select>
+          </label>
+
+          <label>Customization details (size, color, name, theme, keepsake, etc.)
+            <textarea name="details" rows="5"></textarea>
+          </label>
+
+          <button class="btn">Send enquiry</button>
+        </form>
+
+        <p class="sub">Photos and design references can be shared on WhatsApp. This page does not contain customer original photos, depending on your product, size of the product and the customization photos can be added.  </p>
+
+      </div>
+
+      </div>
+
+      </div>
+
+
+      <!-- ----- The customer's own enquiries (only when logged in) ----- -->
+      <div id="mineWrap" class="hide">
+        <h3 style="margin:18px 0 10px">Your enquiries</h3>
+        <div id="mine"></div>
+      </div>
+
+
+      <!-- Messages such as "Creating account…" appear here -->
+      <p id="msg" role="status" class="sub"></p>
+
+    </div>
+  </section>
+
+
+  <!-- ========== CONTACT (links are set in config.js) ========== -->
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact Art World</h2>
+
+      <div class="ct-grid">
+
+        <div>
+          <p class="sub">Ask about prices or place an order via WhatsApp, phone or email. You can share photos and references on WhatsApp.</p>
+
+          <div class="ct">
+            <a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn o" id="tel">Call</a>
+            <a class="btn o" id="mail">Email</a>
+            <a class="btn o" id="ig" target="_blank" rel="noopener">Instagram</a>
+          </div>
+
+          <!-- Every review, newest first, in a small box. Filled by app.js -->
+          <div class="revs">
+            <h3>What customers say</h3>
+            <div id="revs" class="revs-list">
+              <p class="sub">No reviews yet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- A review box: nothing in it is required -->
+        <div class="rev">
+          <h3>Write a review</h3>
+          <p class="sub">Optional. Tell others how your piece turned out.</p>
+
+          <form id="fRev">
+            <div class="stars" role="radiogroup" aria-label="Your rating out of 5">
+              <input type="radio" name="rating" id="st5" value="5"><label for="st5" title="5 stars">★</label>
+              <input type="radio" name="rating" id="st4" value="4"><label for="st4" title="4 stars">★</label>
+              <input type="radio" name="rating" id="st3" value="3"><label for="st3" title="3 stars">★</label>
+              <input type="radio" name="rating" id="st2" value="2"><label for="st2" title="2 stars">★</label>
+              <input type="radio" name="rating" id="st1" value="1"><label for="st1" title="1 star">★</label>
+            </div>
+
+            <label>Your name (optional)
+              <input name="name" autocomplete="name">
+            </label>
+
+            <label>Your review (optional)
+              <textarea name="text" rows="4" placeholder="What did you order? How did it turn out?"></textarea>
+            </label>
+
+            <!-- The picture picker and the button share one line, so the box keeps its size -->
+            <div class="rev-send">
+              <label class="btn o pic-btn" id="picPick">
+                <span id="picText">Add photo</span>
+                <input type="file" name="pic" accept="image/*">
+              </label>
+              <button class="btn">Send review</button>
+            </div>
+          </form>
+
+          <p class="sub" id="revMsg" role="status"></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer>© Art World</footer>
+
+
+  <!-- ========== SCRIPTS: keep these three lines at the bottom, in this order ========== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
