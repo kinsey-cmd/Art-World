@@ -1,0 +1,1154 @@
+/* ==========================================================
+   ART WORLD: STYLES
+   Colors are at the top. Change a color there and it changes everywhere on the site.
+   ========================================================== */
+
+
+/* ---------- COLORS (edit these) ---------- */
+:root {
+  --bg: #fbf4e6;      /* page background (cream) */
+  --bg2: #f3e4c9;     /* darker cream, used for alternate sections */
+  --card: #fffdf8;    /* product cards and form boxes */
+  --ink: #241f1a;     /* main text color */
+  --mute: #6b6257;    /* softer grey-brown text */
+  --green: #2f5d50;   /* buttons and accents (dark green) */
+  --line: #e2d3b6;    /* thin border lines */
+  --ph: #e9d8b8;      /* photo placeholder color */
+}
+
+
+/* ---------- BASIC PAGE SETTINGS ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 Jost, system-ui, sans-serif;
+}
+
+
+/* ---------- HEADINGS ---------- */
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: .4em;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+
+/* ---------- LAYOUT: centered content and sections ---------- */
+.wrap {
+  max-width: 1080px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 60px 0;
+}
+
+/* The products section sits closer to the first screen */
+#products {
+  padding-top: 8px;
+}
+
+.alt {
+  background: var(--bg2);
+}
+
+
+/* ---------- MENU BAR AT THE TOP ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 12px;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .95rem;
+  margin-left: 16px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin: 0 !important;
+}
+
+.links {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: #fff !important;
+  padding: 11px 20px;
+  border-radius: 4px;
+  border: 0;
+  font: 500 .95rem Jost, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn.o {                      /* outlined (white) button */
+  background: none;
+  color: var(--green) !important;
+  border: 1px solid var(--green);
+}
+
+
+/* ---------- HERO (FIRST SCREEN) ---------- */
+.hero {
+  background: linear-gradient(180deg, var(--bg2), var(--bg));
+  padding: 56px 0 32px;
+}
+
+.hero .wrap {
+  display: grid;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 800px) {   /* on laptops: text left, photo right */
+  .hero .wrap {
+    grid-template-columns: 1.1fr .9fr;
+  }
+}
+
+.hero p, .sub {
+  color: var(--mute);
+  max-width: 60ch;
+}
+
+.cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+
+/* ---------- PHOTO PLACEHOLDER AND ARCH-SHAPED HERO PHOTO ---------- */
+.ph {
+  background: repeating-linear-gradient(45deg, var(--ph), var(--ph) 10px, var(--bg2) 10px, var(--bg2) 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--mute);
+  font-size: .8rem;
+  padding: 8px;
+}
+
+.arch {
+  border-radius: 200px 200px 8px 8px;
+  aspect-ratio: 3/4;
+  border: 1px solid var(--green);
+  max-width: 360px;
+  width: 100%;
+  justify-self: center;
+  overflow: hidden;   /* makes the photo follow the arch shape */
+}
+
+
+/* ---------- PRODUCT CARDS ---------- */
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  margin-bottom: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card .ph {
+  aspect-ratio: 1/1;
+}
+
+.card .b {
+  padding: 14px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--mute);
+  font-size: .9rem;
+  flex: 1;
+}
+
+.card button {
+  align-self: flex-start;
+  padding: 8px 14px;
+}
+
+
+/* ---------- PHOTO SLIDER ON PRODUCT CARDS ---------- */
+/* Product photos are square. A photo that is not square is cropped to fill
+   the square, so the cards all line up. */
+.car {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  height: 100%;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.badge {                      /* small label such as "8 inch frame" */
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(36, 31, 26, .75);
+  color: #fff;
+  font-size: .78rem;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.arr {                        /* left and right arrow buttons */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 253, 248, .9);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.arr.l {
+  left: 6px;
+}
+
+.arr.r {
+  right: 6px;
+}
+
+
+/* ---------- GALLERY BOOK ---------- */
+.bk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.bk-stage {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  perspective: 1800px;
+}
+
+
+/* The open book: one page at a time (hidden until the cover is opened) */
+.bk-page {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--card), #f7f1e4 92%);
+  box-shadow: 0 20px 44px rgba(36, 31, 26, .18), 0 0 0 1px var(--line);
+  opacity: 0;
+  transform: translateY(10px) scale(.97);
+  transition: opacity .45s ease .15s, transform .45s ease .15s;
+  pointer-events: none;
+}
+
+.bk-stage.open .bk-page {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* What sits on a page: one photo, or the collage */
+.pgt {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+/* The photo fills the page edge to edge (the photos are made 4:3 to match) */
+.pgt > img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.bk-no {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  color: #fbf4e6;
+  background: rgba(36, 31, 26, .52);
+  padding: 2px 13px;
+  border-radius: 999px;
+}
+
+/* The last page: every photo together, edge to edge */
+.pgt.col {
+  padding: 0;
+  gap: 0;
+  justify-content: flex-start;
+}
+
+.pgt.col h4 {
+  margin: 0;
+  padding: 6px 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--green);
+  background: linear-gradient(160deg, var(--card), #f7f1e4 92%);
+}
+
+.col-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 3px;
+  overflow: hidden;
+}
+
+/* One photo takes two cells, so the grid has no empty space */
+.col-grid img.wide {
+  grid-column: span 2;
+}
+
+.col-grid img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--bg2);
+}
+
+/* The page that flies over while turning */
+.bk-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--card), #f7f1e4 92%);
+  box-shadow: 0 14px 30px rgba(36, 31, 26, .22);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+  transform: rotateY(0deg);
+}
+
+/* The turn has no fade and no CSS animation: app.js moves the page on every
+   frame. Every page turns over the spine on the left, so the book always
+   moves the same way. Past 90deg the back faces you, it hides, and the page
+   below shows. The time is 640ms, set by TURN in app.js. */
+
+/* The closed book cover */
+.bk-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-origin: left center;
+  transition: transform .8s ease, opacity .25s ease .55s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  border: 0;
+  border-radius: 8px 20px 20px 8px;
+  cursor: pointer;
+  text-align: center;
+  color: #fbf4e6;
+  font: inherit;
+  overflow: hidden;
+  background: #24483d;
+  box-shadow: 0 16px 34px rgba(36, 31, 26, .28), inset 16px 0 24px -16px rgba(0, 0, 0, .6);
+}
+
+/* The cover photo, light and see-through, under a green wash */
+.bk-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("images/book-cover.webp") center / cover no-repeat;
+  opacity: .6;
+}
+
+.bk-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(44, 84, 72, .40), rgba(22, 46, 39, .62));
+}
+
+.bk-cover > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bk-cover:hover h3 {
+  transform: translateY(-2px);
+}
+
+.bk-cover h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 5.6vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #fffaf0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .8), 0 0 2px rgba(0, 0, 0, .6);
+  transition: transform .3s ease;
+}
+
+.bk-kicker {
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  font-family: 'Jost', system-ui, sans-serif;
+  color: #fffaf0;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .75);
+}
+
+.bk-hint {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(251, 244, 230, .55);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  font-family: 'Jost', system-ui, sans-serif;
+  color: #fffaf0;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .75);
+}
+
+.bk-stage.open .bk-cover {
+  transform: rotateY(-160deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Buttons under the book */
+.bk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.bk-stage.open + .bk-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bk-count {
+  min-width: 10ch;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.bk-bar .btn:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+/* Small screens: a slightly slimmer collage page */
+@media (max-width: 620px) {
+  .pgt.col {
+    padding: 8px 8px 34px;
+    gap: 4px;
+  }
+
+  .col-grid {
+    gap: 3px;
+  }
+
+  .pgt.col h4 {
+    font-size: .85rem;
+  }
+}
+
+
+/* ---------- NOTE BOX AND QUALITY QUOTE ---------- */
+.note {
+  border-left: 3px solid var(--green);
+  background: var(--card);
+  padding: 14px 18px;
+  border-radius: 0 6px 6px 0;
+  margin: 14px 0;
+}
+
+/* Always one line: app.js shrinks the text until it fits the width */
+.oneline {
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* Always one line: the size shrinks with the screen instead of wrapping */
+.quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: min(2.4vw, 1.85rem);
+  text-align: center;
+  color: var(--green);
+  white-space: nowrap;
+  margin: auto;
+}
+
+
+/* ---------- CONTACT BUTTONS ---------- */
+.ct {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+/* ---------- ACCOUNT: explanation beside the forms ---------- */
+.acct {
+  display: grid;
+  gap: 26px;
+  align-items: start;
+}
+
+.acct .sub {
+  max-width: none;
+}
+
+/* Explanation and the resin photo share the left column */
+.acct-left {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-self: stretch;
+}
+
+.acct-img {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px rgba(36, 31, 26, .14);
+}
+
+@media (min-width: 860px) {
+  .acct {
+    grid-template-columns: .85fr 1.15fr;
+    gap: 36px;
+  }
+}
+
+/* ---------- CONTACT AND THE REVIEW BOX ---------- */
+.ct-grid {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .ct-grid {
+    grid-template-columns: 1fr 470px;
+    gap: 44px;
+  }
+}
+
+.rev {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px 18px;
+  background: #fffdf8;
+}
+
+.rev h3 {
+  margin: 0 0 4px;
+}
+
+.rev .sub {
+  margin: 0 0 10px;
+  max-width: none;
+}
+
+/* Five stars: the lit ones fill from right to left */
+.stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0 0 4px;
+}
+
+.stars input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.stars label {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+  color: #d9ccb6;
+  cursor: pointer;
+}
+
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+  color: #d9a327;
+}
+
+.stars input:focus-visible + label {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- THE REVIEWS BOX (under the contact buttons) ---------- */
+.revs {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  background: #fffdf8;
+}
+
+.revs h3 {
+  margin: 0 0 10px;
+}
+
+/* One review behind the other, and the box scrolls when there are many */
+.revs-list {
+  display: grid;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.rvc {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--card);
+}
+
+.rvc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rvc-stars {
+  color: #d9a327;
+  font-size: .95rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.rvc-txt {
+  margin: 0;
+  font-size: .94rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rvc-date {
+  font-size: .78rem;
+  color: var(--mute);
+}
+
+/* A picture inside a review */
+.rvc-pic {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* The picture picker and the Send button share one line, so the review box
+   keeps its height. */
+.rev-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pic-btn {
+  cursor: pointer;
+}
+
+/* Both stay their own size, and a little smaller, so they keep to one line
+   even in the narrow review card */
+.rev-send .btn {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  font-size: .86rem;
+}
+
+.pic-btn input {
+  display: none;
+}
+
+.pic-btn.picked {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.rvc select,
+.rvc textarea {
+  font-size: .92rem;
+  background: var(--bg);
+}
+
+/* The Send enquiry button keeps its own size instead of stretching */
+#fEnq .btn {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+
+/* ---------- FORMS (sign up, log in, enquiries) ---------- */
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+}
+
+label {
+  font-size: .9rem;
+  color: var(--mute);
+  display: grid;
+  gap: 4px;
+}
+
+input, select, textarea {
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  width: 100%;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tabs .btn {
+  padding: 8px 16px;
+}
+
+.hide {                       /* used to hide things; do not delete */
+  display: none !important;
+}
+
+.row {                        /* each saved enquiry in the list */
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 10px;
+  font-size: .92rem;
+  white-space: pre-wrap;
+}
+
+
+/* ---------- THE CUSTOMER'S ENQUIRIES (compact cards, four per row) ---------- */
+#mine {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+#mine .row {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: .86rem;
+}
+
+/* ---------- ORDER STEP (New, Viewed, Order confirmed …) ---------- */
+.enq-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.status {
+  display: inline-block;
+  font-size: .7rem;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.status.viewed {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.status.confirmed {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.status.partial {
+  border-color: #b8862b;
+  background: #fdf0d4;
+  color: #8a5a12;
+}
+
+.status.paid {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+
+/* ---------- ADMIN: THE FOUR ORDER LISTS ---------- */
+.ad-sec {
+  margin-bottom: 28px;
+}
+
+.ad-sec h3 {
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.ad-sec h3 .n {
+  font-size: .82rem;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+.ad-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ad-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ad-pic {
+  display: block;
+  max-height: 130px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+
+.enq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.enq-prod {
+  color: var(--ink);
+  font-size: .92rem;
+}
+
+.enq-date {
+  color: var(--mute);
+  font-size: .76rem;
+}
+
+.enq-txt {
+  margin: 0;
+  flex: 1;
+  color: var(--mute);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.enq-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn.sm {
+  padding: 6px 12px;
+  font-size: .84rem;
+}
+
+
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: .9rem;
+  text-align: center;
+}
+
+
+/* ---------- ENQUIRY POPUP ---------- */
+dialog {
+  border: 0;
+  border-radius: 8px;
+  padding: 22px;
+  max-width: 480px;
+  width: calc(100% - 32px);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .5);
+}
+
+dialog form {
+  max-width: none;
+}
+
+.grp {                        /* a group of tick boxes in the popup */
+  display: grid;
+  gap: 6px;
+}
+
+.grp .q {                     /* the question above the tick boxes */
+  font-size: .9rem;
+  color: var(--mute);
+}
+
+.chk {                        /* tick boxes in the popup */
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--ink);
+}
+
+.chk label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+}
+
+.chk input {
+  width: auto;
+}
+
+.dl {                         /* button row in the popup */
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+
+/* ---------- THE ENQUIRY POPUP: PHOTO LEFT, QUESTIONS RIGHT ---------- */
+dialog.wide {
+  max-width: 800px;
+}
+
+.pop {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.pop-pic {
+  flex: 0 0 clamp(108px, 34%, 280px);
+  min-height: 130px;
+  display: grid;
+  place-items: center;
+  align-content: start;
+  gap: 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ph);
+  color: var(--mute);
+  font-size: .78rem;
+  text-align: center;
+  padding: 0;
+}
+
+.pop-pic > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.pop-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: #fffdf8;
+  width: 100%;
+  justify-content: center;
+}
+
+.pop-thumbs img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.pop-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* On a small phone there is no room for two columns, so the photo goes on
+   top and the questions under it. */
+@media (max-width: 520px) {
+  .pop {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pop-pic {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+}
+
+.pop-body h3 {
+  margin: 0 0 10px;
+}
